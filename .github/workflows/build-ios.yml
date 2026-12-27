@@ -1,0 +1,53 @@
+name: Build mibandMap IPA
+
+# Builds an UNSIGNED .ipa. Sideloadly signs it with your own Apple ID on your computer,
+# so no Apple password or certificate ever goes to GitHub.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - name: Generate the Xcode project
+        run: npx expo prebuild --platform ios --no-install
+      - name: Install pods
+        run: cd ios && pod install
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -workspace ios/mibandMap.xcworkspace -scheme mibandMap \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee xcodebuild.log | tail -n 80
+      - name: Package the IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/mibandMap.app Payload/
+          zip -qry mibandMap.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mibandMap-ipa
+          path: mibandMap.ipa
+          if-no-files-found: error
+      - name: Keep the full log if the build failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: xcodebuild.log
+          if-no-files-found: ignore
