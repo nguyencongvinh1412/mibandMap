@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "mibandMap uses your location to send directions to your band, also when the screen is locked.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "mibandMap uses your location to send directions to your band, also when the screen is locked.",
+    "NSLocationAlwaysUsageDescription": "mibandMap uses your location to send directions to your band, also when the screen is locked."
+  }
+}

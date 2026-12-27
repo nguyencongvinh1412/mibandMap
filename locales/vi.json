@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "mibandMap dùng vị trí của bạn để chỉ đường lên vòng tay, kể cả khi khoá màn hình.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "mibandMap dùng vị trí của bạn để chỉ đường lên vòng tay, kể cả khi khoá màn hình.",
+    "NSLocationAlwaysUsageDescription": "mibandMap dùng vị trí của bạn để chỉ đường lên vòng tay, kể cả khi khoá màn hình."
+  }
+}

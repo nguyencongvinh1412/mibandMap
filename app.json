@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "mibandMap",
+    "slug": "mibandmap",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mibandmap.app",
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "vi",
+          "en"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "mibandMap dùng vị trí của bạn để chỉ đường lên vòng tay, kể cả khi khoá màn hình. / mibandMap uses your location to send directions to your band, also when the screen is locked.",
+          "locationAlwaysAndWhenInUsePermission": "mibandMap dùng vị trí của bạn để chỉ đường lên vòng tay, kể cả khi khoá màn hình. / mibandMap uses your location to send directions to your band, also when the screen is locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "motionUsagePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      "expo-localization"
+    ],
+    "locales": {
+      "vi": "./locales/vi.json",
+      "en": "./locales/en.json"
+    }
+  }
+}
